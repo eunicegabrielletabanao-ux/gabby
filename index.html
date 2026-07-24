@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🌿 NutriDefense · Protect the Garden</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #2ecc71;
+            --primary-dark: #27ae60;
+            --secondary: #f1c40f;
+            --danger: #e74c3c;
+            --danger-dark: #c0392b;
+            --blue: #3498db;
+            --purple: #9b59b6;
+            --orange: #e67e22;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --radius: 16px;
+        }
+
+        html,
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        .screen {
+            display: none;
+            padding: 0.8rem;
+            max-width: 920px;
+            margin: 0 auto;
+            width: 100%;
+            min-height: 100vh;
+            animation: fadeIn 0.4s ease;
+        }
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.06);
+            }
+        }
+
+        @keyframes bossPulse {
+            0%,
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 30px rgba(231, 76, 60, 0.5);
+            }
+            50% {
+                transform: scale(1.1);
+                text-shadow: 0 0 60px rgba(231, 76, 60, 0.9);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Fredoka One', cursive;
+            text-align: center;
+            word-wrap: break-word;
+        }
+        h1 {
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            text-shadow: 0 0 40px rgba(46, 204, 113, 0.2);
+        }
+        h2 {
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+        }
+
+        .btn {
+            padding: 0.7rem 1.6rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin: 0.3rem;
+            touch-action: manipulation;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            min-height: 48px;
+            min-width: 48px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.4);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--blue), #2980b9);
+            color: white;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+            color: white;
+        }
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+        }
+        .btn-purple {
+            background: linear-gradient(135deg, var(--purple), #8e44ad);
+            color: white;
+        }
+        .btn-purple:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.4);
+        }
+        .btn-orange {
+            background: linear-gradient(135deg, var(--orange), #d35400);
+            color: white;
+        }
+        .btn-orange:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(230, 126, 34, 0.4);
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #f1c40f, #f39c12);
+            color: #1a1a2e;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(241, 196, 15, 0.4);
+        }
+        .btn-small {
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+            min-height: 36px;
+            min-width: 36px;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.2rem;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 1.2rem;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            border-left: 5px solid var(--primary);
+            box-shadow: var(--shadow);
+        }
+        .card h3 {
+            color: var(--secondary);
+            margin-bottom: 0.6rem;
+            text-align: left;
+            font-size: 1.1rem;
+        }
+        .card p {
+            color: #cbd5e1;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+            line-height: 1.6;
+        }
+
+        .input-group {
+            margin: 1rem 0;
+            text-align: center;
+        }
+        input {
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            border: 2px solid var(--muted);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 1rem;
+            width: 100%;
+            max-width: 380px;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.15);
+        }
+        .error {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .level-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+            gap: 0.7rem;
+            margin: 1.2rem 0;
+        }
+        .level-btn {
+            background: var(--card);
+            padding: 0.7rem 0.4rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            border: 2.5px solid transparent;
+            transition: all 0.25s ease;
+            touch-action: manipulation;
+            user-select: none;
+            box-shadow: var(--shadow);
+        }
+        .level-btn:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        .level-btn.selected {
+            border-color: var(--primary);
+            background: rgba(46, 204, 113, 0.12);
+            box-shadow: 0 0 30px rgba(46, 204, 113, 0.1);
+        }
+        .level-btn:active {
+            transform: scale(0.94);
+        }
+        .level-num {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.1rem;
+        }
+        .level-label {
+            font-size: 0.6rem;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+        }
+
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0.8rem;
+            background: var(--card);
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            font-size: clamp(0.7rem, 2vw, 0.85rem);
+            box-shadow: var(--shadow);
+        }
+        .hud-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .timer {
+            color: var(--secondary);
+        }
+        .lives {
+            color: var(--danger);
+        }
+        .score {
+            color: var(--primary);
+        }
+        .garden-health {
+            color: var(--secondary);
+        }
+        .boss-warning {
+            color: #ff6b6b;
+            font-weight: 700;
+            animation: pulse 0.8s ease-in-out infinite;
+        }
+
+        .game-area {
+            width: 100%;
+            height: min(70vh, 460px);
+            background: linear-gradient(180deg, #1a3a1a, #0f2a0f);
+            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            touch-action: none;
+            box-shadow: 0 0 60px rgba(46, 204, 113, 0.08), inset 0 0 60px rgba(0, 0, 0, 0.3);
+            background-image:
+                repeating-linear-gradient(0deg, rgba(46, 204, 113, 0.04) 0px, rgba(46, 204, 113, 0.04) 150px, rgba(0, 0, 0, 0.08) 150px, rgba(0, 0, 0, 0.08) 152px),
+                radial-gradient(circle at 20% 80%, rgba(46, 204, 113, 0.05) 0%, transparent 60%);
+        }
+
+        .garden-area {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 120px;
+            height: 100%;
+            background: linear-gradient(135deg, #2d5a2d, #1a3a1a);
+            border-right: 3px solid var(--primary);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-shadow: inset -10px 0 30px rgba(0, 0, 0, 0.3);
+        }
+        .garden-label {
+            font-size: 0.55rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 2px 10px;
+            border-radius: 10px;
+        }
+        .garden-plants {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            width: 100%;
+            max-width: 90px;
+        }
+        .garden-plant {
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 2px;
+            background: rgba(46, 204, 113, 0.1);
+            border-radius: 4px;
+            border: 1px solid rgba(46, 204, 113, 0.15);
+            transition: all 0.3s;
+        }
+        .garden-plant.alive {
+            opacity: 1;
+            border-color: rgba(46, 204, 113, 0.3);
+        }
+        .garden-plant.dying {
+            opacity: 0.5;
+            border-color: rgba(231, 76, 60, 0.3);
+            animation: pulse 0.5s ease-in-out infinite;
+        }
+        .garden-plant.dead {
+            opacity: 0.2;
+            border-color: rgba(231, 76, 60, 0.1);
+            transform: scale(0.8);
+        }
+        .garden-heart {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .plant-item {
+            position: absolute;
+            font-size: clamp(2rem, 6vw, 2.6rem);
+            cursor: default;
+            user-select: none;
+            touch-action: none;
+            z-index: 2;
+            pointer-events: none;
+            filter: drop-shadow(0 0 20px rgba(46, 204, 113, 0.25));
+            transition: transform 0.15s;
+        }
+
+        .enemy-item {
+            position: absolute;
+            font-size: clamp(2rem, 6vw, 2.6rem);
+            user-select: none;
+            touch-action: none;
+            z-index: 3;
+            pointer-events: none;
+            filter: drop-shadow(0 0 20px rgba(231, 76, 60, 0.3));
+            transition: none;
+        }
+        .enemy-item.boss {
+            font-size: clamp(4rem, 12vw, 5.5rem);
+            animation: bossPulse 1.8s ease-in-out infinite;
+            filter: drop-shadow(0 0 50px rgba(231, 76, 60, 0.5));
+            z-index: 5;
+        }
+        .enemy-item.boss-mega {
+            font-size: clamp(3.5rem, 10vw, 4.5rem);
+            animation: bossPulse 1.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 60px rgba(255, 0, 0, 0.6));
+            z-index: 5;
+        }
+
+        .projectile-item {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #f1c40f, #f39c12);
+            box-shadow: 0 0 25px #f1c40f, 0 0 50px #f39c12;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .enemy-projectile {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #e74c3c, #c0392b);
+            box-shadow: 0 0 25px #e74c3c, 0 0 50px #c0392b;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .boss-projectile {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ff0000, #cc0000);
+            box-shadow: 0 0 40px #ff0000, 0 0 80px #cc0000;
+            z-index: 4;
+            pointer-events: none;
+            animation: pulse 0.6s ease-in-out infinite;
+        }
+
+        .health-bar {
+            position: absolute;
+            height: 5px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 3px;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            width: 44px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .health-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #2ecc71);
+            border-radius: 3px;
+            transition: width 0.15s ease;
+        }
+
+        .boss-health-bar {
+            position: absolute;
+            height: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 5px;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 6;
+            width: 100px;
+            overflow: hidden;
+            border: 2px solid #ff6b6b;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+        }
+        .boss-health-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ff0000, #ff6b6b);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s linear infinite;
+            border-radius: 5px;
+            transition: width 0.2s ease;
+        }
+
+        .boss-indicator {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(231, 76, 60, 0.9);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: clamp(0.7rem, 2vw, 0.85rem);
+            font-weight: 700;
+            color: white;
+            z-index: 10;
+            animation: pulse 0.8s ease-in-out infinite;
+            border: 2px solid #ff6b6b;
+            box-shadow: 0 0 30px rgba(231, 76, 60, 0.3);
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.5px;
+        }
+        .boss-indicator.mega-boss {
+            background: rgba(255, 0, 0, 0.95);
+            border-color: #ff0000;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+        }
+
+        .goal {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(0.65rem, 2vw, 0.85rem);
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            z-index: 10;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            max-width: 92%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.88);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 1rem;
+            backdrop-filter: blur(8px);
+        }
+        .overlay.active {
+            display: flex;
+        }
+        .overlay-content {
+            background: var(--card);
+            padding: 2rem 1.8rem;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            animation: fadeIn 0.4s ease;
+        }
+        .overlay-content h2 {
+            margin-bottom: 0.5rem;
+        }
+        .stars {
+            font-size: clamp(2.2rem, 10vw, 3rem);
+            margin: 0.8rem 0;
+        }
+
+        .pause-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 1rem;
+            backdrop-filter: blur(8px);
+        }
+        .pause-overlay.active {
+            display: flex;
+        }
+        .pause-content {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .pause-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pause-btn {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.2rem 0.5rem;
+            transition: transform 0.2s;
+        }
+        .pause-btn:hover {
+            transform: scale(1.15);
+        }
+
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            opacity: 0;
+            animation: confettiFall 3.5s ease-in-out forwards;
+            border-radius: 2px;
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg) scale(0);
+                opacity: 1;
+            }
+            20% {
+                transform: translateY(30px) rotate(90deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(600px) rotate(720deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-particles span {
+            position: absolute;
+            font-size: 1.2rem;
+            animation: floatUp linear infinite;
+            opacity: 0.2;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.2;
+            }
+            90% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .title-screen {
+            text-align: center;
+            padding-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .title-logo {
+            font-size: clamp(4rem, 15vw, 6.5rem);
+            margin-bottom: 0.3rem;
+            animation: float 3.5s ease-in-out infinite;
+        }
+        .title-logo span {
+            display: inline-block;
+            animation: float 3.5s ease-in-out infinite 0.6s;
+        }
+        .title-kicker {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            letter-spacing: 5px;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .title-kicker span {
+            flex: 1;
+            max-width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--secondary));
+        }
+        .title-kicker span:first-child {
+            background: linear-gradient(270deg, transparent, var(--secondary));
+        }
+        .title-subtitle {
+            color: var(--muted);
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            margin-bottom: 1.2rem;
+        }
+        .title-box {
+            background: var(--card);
+            padding: 1rem 1.2rem;
+            border-radius: var(--radius);
+            margin: 0.6rem auto;
+            max-width: 560px;
+            border-left: 4px solid var(--primary);
+            text-align: left;
+            box-shadow: var(--shadow);
+        }
+        .title-box h3 {
+            color: var(--secondary);
+            font-size: 1rem;
+            text-align: left;
+            margin-bottom: 0.3rem;
+        }
+        .title-box p {
+            color: #cbd5e1;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            line-height: 1.6;
+        }
+
+        .results-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+        .stat-card {
+            background: var(--card);
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            min-width: 70px;
+            text-align: center;
+            border: 1px solid rgba(46, 204, 113, 0.15);
+            flex: 1;
+            min-width: 80px;
+        }
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--muted);
+            margin-top: 0.1rem;
+        }
+
+        .level-intro {
+            text-align: center;
+            padding-top: 2rem;
+        }
+        .level-number {
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            font-family: 'Fredoka One', cursive;
+            text-shadow: 0 0 60px rgba(241, 196, 15, 0.15);
+        }
+        .level-title {
+            font-size: clamp(1.6rem, 5vw, 2.2rem);
+            font-weight: 700;
+            color: var(--text);
+            margin: 0.2rem 0;
+        }
+        .difficulty-stars {
+            font-size: 2rem;
+            margin: 0.4rem 0;
+        }
+        .level-desc {
+            color: var(--muted);
+            font-size: clamp(0.95rem, 3vw, 1.1rem);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .mode-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 0.3rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 0.6rem 0;
+            color: var(--secondary);
+            border: 1px solid rgba(241, 196, 15, 0.15);
+        }
+        .boss-warning-text {
+            color: #ff6b6b;
+            font-weight: 700;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            margin: 0.5rem 0;
+            animation: pulse 0.8s ease-in-out infinite;
+        }
+
+        .leaderboard-list {
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow);
+        }
+        .leader-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .leader-row:last-child {
+            border-bottom: none;
+        }
+        .leader-row:nth-child(1) {
+            background: rgba(241, 196, 15, 0.08);
+            color: var(--secondary);
+        }
+        .leader-row:nth-child(2) {
+            background: rgba(149, 165, 166, 0.06);
+            color: #bdc3c7;
+        }
+        .leader-row:nth-child(3) {
+            background: rgba(230, 126, 34, 0.06);
+            color: var(--orange);
+        }
+        .leader-rank {
+            font-weight: 700;
+            min-width: 30px;
+        }
+        .leader-name {
+            flex: 1;
+            font-weight: 600;
+        }
+        .leader-score {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        @media (max-width: 650px) {
+            .hud {
+                font-size: 0.6rem;
+                padding: 0.3rem 0.4rem;
+                gap: 0.15rem;
+            }
+            .hud-item {
+                padding: 0.05rem 0.2rem;
+                gap: 0.1rem;
+            }
+            .btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.7rem;
+                min-height: 34px;
+                min-width: 34px;
+            }
+            .level-btn {
+                padding: 0.4rem 0.2rem;
+            }
+            .level-num {
+                font-size: 1rem;
+            }
+            .game-area {
+                height: min(60vh, 380px);
+            }
+            .garden-area {
+                width: 60px;
+                padding: 5px;
+            }
+            .garden-plants {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 50px;
+            }
+            .garden-plant {
+                font-size: 0.8rem;
+            }
+            .garden-label {
+                font-size: 0.4rem;
+                letter-spacing: 1px;
+                padding: 1px 6px;
+            }
+            .garden-heart {
+                font-size: 0.6rem;
+            }
+            .enemy-item.boss {
+                font-size: clamp(3rem, 10vw, 4rem);
+            }
+            .enemy-item.boss-mega {
+                font-size: clamp(2.5rem, 8vw, 3.5rem);
+            }
+            .boss-health-bar {
+                width: 60px;
+                height: 6px;
+                top: -16px;
+            }
+            .boss-indicator {
+                font-size: 0.5rem;
+                padding: 2px 8px;
+                top: 6px;
+                right: 6px;
+            }
+            .goal {
+                font-size: 0.55rem;
+                padding: 0.15rem 0.5rem;
+                bottom: 6px;
+                white-space: normal;
+                max-width: 95%;
+            }
+            .title-box {
+                padding: 0.6rem;
+            }
+            .overlay-content {
+                padding: 1.2rem 1rem;
+            }
+            .level-number {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .hud-item {
+                font-size: 0.5rem;
+                padding: 0.05rem 0.15rem;
+            }
+            .btn {
+                font-size: 0.6rem;
+                padding: 0.3rem 0.5rem;
+                min-height: 30px;
+                min-width: 30px;
+                margin: 0.1rem;
+            }
+            .game-area {
+                height: min(55vh, 300px);
+            }
+            .garden-area {
+                width: 45px;
+                padding: 3px;
+            }
+            .garden-plants {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 38px;
+                gap: 2px;
+            }
+            .garden-plant {
+                font-size: 0.6rem;
+                padding: 1px;
+            }
+            .garden-label {
+                font-size: 0.35rem;
+            }
+            .garden-heart {
+                font-size: 0.5rem;
+            }
+            .boss-health-bar {
+                width: 45px;
+                height: 5px;
+                top: -12px;
+            }
+            .boss-indicator {
+                font-size: 0.4rem;
+                padding: 1px 6px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Particles Background -->
+    <div class="floating-particles" id="floatingParticles"></div>
+
+    <!-- ========== PAUSE OVERLAY ========== -->
+    <div class="pause-overlay" id="pauseOverlay">
+        <div class="pause-content">
+            <div class="pause-icon">⏸️</div>
+            <h2>Game Paused</h2>
+            <p style="color: var(--muted); margin-bottom: 1rem;">Take a break, you're doing great!</p>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="resumeGame()">▶️ Resume</button>
+                <button class="btn btn-danger" onclick="quitToMenu()">🏠 Quit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== TITLE SCREEN ========== -->
+    <div id="titleScreen" class="screen active title-screen">
+        <div class="title-logo">🌿<span>🥦</span>🍎</div>
+        <div class="title-kicker"><span></span> Nutrition Month 2026 <span></span></div>
+        <h1>NUTRI DEFENSE</h1>
+        <div class="title-subtitle">🌱 Protect Your Garden from Unhealthy Foods 🍔</div>
+
+        <div class="title-box">
+            <h3>🌿 The Garden Must Be Protected!</h3>
+            <p>✅ Defend your garden from unhealthy foods!<br>
+                ✅ Place healthy plants to fight junk food enemies.<br>
+                ✅ Your garden has 9 plants - protect them all!<br>
+                ✅ Defeat GIANT BOSS enemies on special levels!<br>
+                ✅ On the second-to-last level, defeat 4 MEGA BOSSES!</p>
+        </div>
+
+        <div class="title-box">
+            <h3>🎮 How to Play</h3>
+            <p>🌱 Click/tap on the game area to place plants.<br>
+                🥬 Plants have LONG RANGE - they attack from far away!<br>
+                🌿 Your GARDEN is on the left - protect it from enemies!<br>
+                👹 GIANT BOSSES appear on levels 4-5 and every 5 levels!<br>
+                💀 On the second-to-last level, defeat 4 MEGA BOSSES!<br>
+                ⏱️ Each level is 60 seconds - defeat all enemies to win!</p>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="showScreen('registerScreen')">🎮 START GAME</button>
+            <button class="btn btn-secondary" onclick="showScreen('leaderboardScreen')">🏆 TOP PLAYERS</button>
+            <button class="btn btn-purple" onclick="showScreen('creditsScreen')">📝 CREDITS</button>
+        </div>
+    </div>
+
+    <!-- ========== REGISTER SCREEN ========== -->
+    <div id="registerScreen" class="screen register-screen">
+        <div style="text-align:center; font-size:3rem; margin-bottom:0.5rem; animation: float 3s ease-in-out infinite;">📝</div>
+        <h2>Enter Your Name</h2>
+        <p class="subtitle">Join the fight to protect the garden!</p>
+        <div class="input-group">
+            <input type="text" id="playerName" placeholder="Your name..." maxlength="20" autocomplete="off">
+            <div class="error" id="nameError">⚠️ Please enter your name!</div>
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="goToLevelSelect()">➡️ SELECT LEVELS</button>
+            <button class="btn btn-danger btn-small" onclick="showScreen('titleScreen')">↩️ BACK</button>
+        </div>
+    </div>
+
+    <!-- ========== LEVEL SELECT SCREEN ========== -->
+    <div id="levelSelectScreen" class="screen">
+        <h2>📋 Choose Levels</h2>
+        <p class="subtitle">Select 5 to 20 levels - ALL LEVELS ARE HARD TO SUPER HARD!</p>
+        <div class="level-selector" id="levelSelector"></div>
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="startGame()">🚀 BEGIN CHALLENGE</button>
+            <button class="btn btn-danger btn-small" onclick="showScreen('registerScreen')">↩️ BACK</button>
+        </div>
+    </div>
+
+    <!-- ========== LEVEL INTRO ========== -->
+    <div id="levelIntroScreen" class="screen level-intro">
+        <div class="level-number" id="levelIntroNum">1</div>
+        <div class="level-title" id="levelIntroTitle">🔥 HARD Defense</div>
+        <div class="difficulty-stars" id="levelIntroStars">⭐⭐⭐</div>
+        <div class="level-desc" id="levelIntroDesc">Defeat all unhealthy foods!</div>
+        <div class="mode-badge" id="modeBadge">⚔️ Hard Mode</div>
+        <div class="boss-warning-text" id="bossWarningText" style="display:none;">👹 GIANT BOSS INCOMING!</div>
+        <div class="boss-warning-text" id="megaBossWarningText" style="display:none; color: #ff0000; font-size: 1.4rem;">💀💀💀 4 MEGA BOSSES INCOMING! 💀💀💀</div>
+        <button class="btn btn-primary" onclick="startCurrentLevel()" style="animation: pulse 1.5s ease-in-out infinite; font-size:1.1rem; padding:0.8rem 2.5rem;">🎮 START LEVEL</button>
+    </div>
+
+    <!-- ========== GAME SCREEN ========== -->
+    <div id="gameScreen" class="screen">
+        <div class="hud">
+            <div class="hud-item">👤 <span id="displayName">Player</span></div>
+            <div class="hud-item">📊 Lv.<span id="gameLevel">1</span>/<span id="totalLevels">5</span></div>
+            <div class="hud-item timer">⏱️ <span id="timeLeft">60</span>s</div>
+            <div class="hud-item score">⭐ <span id="currentScore">0</span></div>
+            <div class="hud-item lives">❤️ <span id="lives">5</span></div>
+            <div class="hud-item garden-health">🌿 <span id="gardenHealth">9</span>/9</div>
+            <div class="hud-item">🎯 <span id="killCount">0/8</span></div>
+            <button class="pause-btn" onclick="pauseGame()" aria-label="Pause">⏸️</button>
+        </div>
+        <div class="game-area" id="gameArea">
+            <!-- Garden Area -->
+            <div class="garden-area" id="gardenArea">
+                <div class="garden-label">🌿 GARDEN</div>
+                <div class="garden-plants" id="gardenPlants"></div>
+                <div class="garden-heart" id="gardenHeart">❤️ <span id="gardenHealthDisplay">9</span></div>
+            </div>
+            <div class="boss-indicator" id="bossIndicator" style="display:none;">👹 BOSS</div>
+            <div class="boss-indicator mega-boss" id="megaBossIndicator" style="display:none;">💀 MEGA BOSS 0/4</div>
+        </div>
+        <div class="goal" id="levelGoal">🎯 Defend the garden!</div>
+    </div>
+
+    <!-- ========== LEVEL COMPLETE OVERLAY ========== -->
+    <div class="level-complete-overlay overlay" id="levelCompleteOverlay">
+        <div class="overlay-content">
+            <h2 id="lcTitle">LEVEL COMPLETE! 🎉</h2>
+            <div class="stars" id="starsEarned">⭐⭐⭐</div>
+            <p id="lcMsg" style="color: var(--muted);">Great job! The garden is safe!</p>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="nextLevel()">➡️ NEXT LEVEL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== GAME OVER OVERLAY ========== -->
+    <div class="overlay" id="gameOverOverlay">
+        <div class="overlay-content">
+            <h2 id="goTitle" style="color: var(--danger);">GAME OVER 😔</h2>
+            <p id="goMsg" style="color: var(--muted);">The garden has been destroyed! Try again!</p>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="restartGame()">🔄 PLAY AGAIN</button>
+                <button class="btn btn-secondary" onclick="showScreen('titleScreen')">🏠 HOME</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== RESULTS SCREEN ========== -->
+    <div id="resultsScreen" class="screen results-screen">
+        <div style="text-align:center; font-size:4rem; margin-bottom:0.5rem; animation: float 2s ease-in-out infinite;">🏆🎉</div>
+        <h2 style="color: var(--primary);">Challenge Complete!</h2>
+        <p class="subtitle">You've conquered all levels and protected the garden!</p>
+        <div class="results-stats">
+            <div class="stat-card">
+                <div class="stat-value" id="finalScore">0</div>
+                <div class="stat-label">Total Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="completedLevels">0</div>
+                <div class="stat-label">Levels Done</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="finalStars">⭐⭐⭐</div>
+                <div class="stat-label">Rating</div>
+            </div>
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="restartGame()">🔄 PLAY AGAIN</button>
+            <button class="btn btn-secondary" onclick="saveToLeaderboard()">💾 SAVE SCORE</button>
+            <button class="btn btn-purple" onclick="showScreen('leaderboardScreen')">🏆 TOP PLAYERS</button>
+            <button class="btn btn-orange" onclick="showScreen('titleScreen')">🏠 HOME</button>
+        </div>
+    </div>
+
+    <!-- ========== LEADERBOARD SCREEN ========== -->
+    <div id="leaderboardScreen" class="screen">
+        <h2>🏆 Top Players</h2>
+        <p class="subtitle">The best garden defenders of all time!</p>
+        <div class="leaderboard-list" id="leaderboardList"></div>
+        <div class="btn-group">
+            <button class="btn btn-secondary" onclick="showScreen('titleScreen')">🏠 HOME</button>
+        </div>
+    </div>
+
+    <!-- ========== CREDITS SCREEN ========== -->
+    <div id="creditsScreen" class="screen credits-screen">
+        <div style="text-align:center; font-size:3rem; margin-bottom:0.5rem; animation: float 3s ease-in-out infinite;">📝✨</div>
+        <h2>My Credits</h2>
+        <div class="card">
+            <h3>🎮 Game Developer Owner 👤</h3>
+            <p>EUNICE GABRIELLE TABANAO</p>
+            <h3>🎯 Official Purpose 🏫</h3>
+            <p>Connected to school purpose – to help students understand good nutrition and build healthy habits for Nutrition Month.</p>
+            <h3>📤 Submitted To 👨‍🏫</h3>
+            <p>SIR APRIL JAY C. DIOLATA</p>
+            <h3>📥 Submitted By ✍️</h3>
+            <p>EUNICE GABRIELLE TABANAO</p>
+            <h3>🌿 Theme 🎉</h3>
+            <p>"Protect Your Garden, Eat Healthy Foods!"</p>
+            <h3>🛠️ Technology 💻</h3>
+            <p>Built with pure HTML, CSS & JavaScript</p>
+            <h3>📱 Compatibility</h3>
+            <p>Works on all devices - phones, tablets, laptops, and desktops!</p>
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-secondary" onclick="showScreen('titleScreen')">🏠 BACK</button>
+        </div>
+    </div>
+
+    <script>
+        // ==============================================
+        // GAME DATA
+        // ==============================================
+        const plantTypes = [
+            { emoji: '🥬', damage: 3, fireRate: 20, range: 450, color: '#27ae60' },
+            { emoji: '🌶️', damage: 4, fireRate: 28, range: 400, color: '#e74c3c' },
+            { emoji: '🥦', damage: 3, fireRate: 18, range: 500, color: '#2ecc71' },
+            { emoji: '🍅', damage: 2, fireRate: 15, range: 550, color: '#e67e22' },
+        ];
+
+        const enemyTypes = [
+            { emoji: '🍔', hp: 5, speed: 0.8, points: 15, attackRange: 300, attackSpeed: 50, damage: 1 },
+            { emoji: '🍟', hp: 4, speed: 1.0, points: 12, attackRange: 280, attackSpeed: 40, damage: 1 },
+            { emoji: '🍕', hp: 6, speed: 0.6, points: 18, attackRange: 350, attackSpeed: 60, damage: 2 },
+            { emoji: '🌭', hp: 5, speed: 0.9, points: 15, attackRange: 320, attackSpeed: 45, damage: 1 },
+            { emoji: '🧁', hp: 4, speed: 1.1, points: 12, attackRange: 260, attackSpeed: 35, damage: 1 },
+            { emoji: '🍩', hp: 5, speed: 0.7, points: 15, attackRange: 340, attackSpeed: 55, damage: 2 },
+            { emoji: '🥤', hp: 6, speed: 0.5, points: 18, attackRange: 380, attackSpeed: 65, damage: 2 },
+            { emoji: '🍫', hp: 4, speed: 0.9, points: 12, attackRange: 300, attackSpeed: 40, damage: 1 },
+        ];
+
+        const bossTypes = [
+            { emoji: '👹', hp: 80, speed: 0.25, points: 100, attackRange: 400, attackSpeed: 30, damage: 3, name: 'Junk Food Giant' },
+            { emoji: '🐉', hp: 100, speed: 0.2, points: 120, attackRange: 450, attackSpeed: 25, damage: 4, name: 'Ultra Processed Dragon' },
+            { emoji: '🦍', hp: 120, speed: 0.15, points: 150, attackRange: 500, attackSpeed: 20, damage: 5, name: 'Sugar Monster' },
+        ];
+
+        const megaBossTypes = [
+            { emoji: '👾', hp: 150, speed: 0.18, points: 200, attackRange: 450, attackSpeed: 22, damage: 4, name: 'MEGA Junk Lord' },
+            { emoji: '🐲', hp: 180, speed: 0.15, points: 220, attackRange: 480, attackSpeed: 18, damage: 5, name: 'MEGA Processed King' },
+            { emoji: '🦖', hp: 200, speed: 0.12, points: 250, attackRange: 500, attackSpeed: 15, damage: 6, name: 'MEGA Sugar Tyrant' },
+            { emoji: '👿', hp: 220, speed: 0.10, points: 280, attackRange: 520, attackSpeed: 12, damage: 7, name: 'MEGA Junk Demon' },
+        ];
+
+        const gardenPlants = ['🌱', '🌿', '☘️', '🌱', '🌿', '☘️', '🌱', '🌿', '☘️'];
+
+        // ==============================================
+        // GAME STATE
+        // ==============================================
+        let gameState = {
+            playerName: '',
+            totalLevels: 5,
+            currentLevel: 0,
+            levelConfigs: [],
+            score: 0,
+            lives: 5,
+            gardenHealth: 9,
+            maxGardenHealth: 9,
+            timeLeft: 60,
+            timer: null,
+            kills: 0,
+            killsNeeded: 8,
+            isPlaying: false,
+            isPaused: false,
+            plants: [],
+            enemies: [],
+            projectiles: [],
+            enemyProjectiles: [],
+            particles: [],
+            spawnTimer: 0,
+            plantCooldown: 0,
+            MAX_PLANTS: 20,
+            gameLoop: null,
+            topPlayers: [],
+            hasBoss: false,
+            bossDefeated: false,
+            isMegaBossLevel: false,
+            megaBossesKilled: 0,
+            megaBossesNeeded: 4,
+            megaBossesSpawned: 0,
+            gardenPlantStates: [],
+            gardenAttackCooldown: 0,
+        };
+
+        // ==============================================
+        // LEVEL CONFIGURATION
+        // ==============================================
+        function generateLevelConfig(totalLevels) {
+            const configs = [];
+            for (let i = 1; i <= totalLevels; i++) {
+                let difficulty, stars, enemySpeed, enemyHpBonus, spawnRate, maxEnemies;
+                let hasBoss = false;
+                let bossType = null;
+                let isMegaBossLevel = false;
+                let enemiesToKill;
+
+                if (i === totalLevels - 1) {
+                    isMegaBossLevel = true;
+                    enemiesToKill = 4;
+                    difficulty = '💀 MEGA BOSS';
+                    stars = '💀💀💀💀💀';
+                    enemySpeed = 0.3;
+                    enemyHpBonus = 5;
+                    spawnRate = 200;
+                    maxEnemies = 4;
+                } else if (i === 4 || i === 5 || (i >= 10 && i % 5 === 0) || (i >= 15 && i % 5 === 0)) {
+                    hasBoss = true;
+                    const bossIndex = Math.min(Math.floor((i - 1) / 5), bossTypes.length - 1);
+                    bossType = bossTypes[bossIndex];
+                    enemiesToKill = 3 + Math.floor(i / 3);
+                } else {
+                    enemiesToKill = 8 + Math.floor(i * 2);
+                }
+
+                if (!isMegaBossLevel) {
+                    if (i <= 3) {
+                        difficulty = '🔥 HARD';
+                        stars = '⭐⭐⭐';
+                        enemySpeed = 0.7 + i * 0.06;
+                        enemyHpBonus = Math.floor(i / 2);
+                        spawnRate = Math.max(25, 45 - i * 1.5);
+                        maxEnemies = 8 + Math.floor(i / 2);
+                    } else if (i <= 8) {
+                        difficulty = '⚡ VERY HARD';
+                        stars = '⭐⭐⭐⭐';
+                        enemySpeed = 0.8 + i * 0.07;
+                        enemyHpBonus = Math.floor(i / 2) + 1;
+                        spawnRate = Math.max(18, 38 - i * 1.8);
+                        maxEnemies = 10 + Math.floor(i / 2);
+                    } else if (i <= 14) {
+                        difficulty = '💀 EXTREME';
+                        stars = '⭐⭐⭐⭐⭐';
+                        enemySpeed = 0.9 + i * 0.08;
+                        enemyHpBonus = Math.floor(i / 2) + 2;
+                        spawnRate = Math.max(12, 30 - i * 2);
+                        maxEnemies = 12 + Math.floor(i / 2);
+                    } else {
+                        difficulty = '🔥 SUPER HARD';
+                        stars = '💀💀💀💀💀';
+                        enemySpeed = 1.0 + i * 0.09;
+                        enemyHpBonus = Math.floor(i / 2) + 3;
+                        spawnRate = Math.max(8, 22 - i * 2.2);
+                        maxEnemies = 14 + Math.floor(i / 2);
+                    }
+                }
+
+                configs.push({
+                    level: i,
+                    enemiesToKill: Math.min(enemiesToKill, 40),
+                    timeLimit: 60,
+                    enemySpeed: Math.min(enemySpeed, 2.5),
+                    enemyHpBonus: enemyHpBonus,
+                    spawnRate: Math.max(spawnRate, 8),
+                    difficulty: difficulty,
+                    stars: stars,
+                    maxEnemies: Math.min(maxEnemies, 25),
+                    hasBoss: hasBoss,
+                    bossType: bossType,
+                    isMegaBossLevel: isMegaBossLevel,
+                });
+            }
+            return configs;
+        }
+
+        // ==============================================
+        // UI FUNCTIONS
+        // ==============================================
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.overlay').forEach(o => o.classList.remove('active'));
+            document.getElementById('pauseOverlay').classList.remove('active');
+            if (id === 'leaderboardScreen') updateLeaderboard();
+        }
+
+        function goToLevelSelect() {
+            const name = document.getElementById('playerName').value.trim();
+            if (!name) {
+                document.getElementById('nameError').style.display = 'block';
+                return;
+            }
+            document.getElementById('nameError').style.display = 'none';
+            gameState.playerName = name;
+            showScreen('levelSelectScreen');
+            generateLevelButtons();
+        }
+
+        function generateLevelButtons() {
+            const container = document.getElementById('levelSelector');
+            container.innerHTML = '';
+            for (let i = 5; i <= 20; i++) {
+                const btn = document.createElement('div');
+                btn.className = 'level-btn';
+                if (i === 5) btn.classList.add('selected');
+                btn.setAttribute('data-level', i);
+                btn.innerHTML =
+                    `<div class="level-num">${i}</div><div class="level-label">🔥 HARD</div>`;
+                btn.onclick = function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    selectLevelCount(i, btn);
+                };
+                btn.ontouchstart = function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    selectLevelCount(i, btn);
+                };
+                container.appendChild(btn);
+            }
+            gameState.totalLevels = 5;
+        }
+
+        function selectLevelCount(num, el) {
+            document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+            gameState.totalLevels = num;
+        }
+
+        function startGame() {
+            gameState.currentLevel = 0;
+            gameState.score = 0;
+            gameState.lives = 5;
+            gameState.gardenHealth = 9;
+            gameState.levelConfigs = generateLevelConfig(gameState.totalLevels);
+            document.getElementById('displayName').textContent = gameState.playerName;
+            document.getElementById('totalLevels').textContent = gameState.totalLevels;
+            loadLevelIntro();
+        }
+
+        function loadLevelIntro() {
+            const config = gameState.levelConfigs[gameState.currentLevel];
+            document.getElementById('levelIntroNum').textContent = config.level;
+            document.getElementById('levelIntroTitle').textContent = config.difficulty + ' Defense';
+
+            let desc = `Defeat ${config.enemiesToKill} unhealthy foods in 60 seconds!`;
+            if (config.isMegaBossLevel) {
+                desc = `💀💀💀 DEFEAT 4 MEGA BOSSES TO PROTECT THE GARDEN! 💀💀💀`;
+                document.getElementById('megaBossWarningText').style.display = 'block';
+                document.getElementById('bossWarningText').style.display = 'none';
+            } else if (config.hasBoss) {
+                desc = `👹 DEFEAT THE GIANT BOSS ${config.bossType.emoji} ${config.bossType.name}! (${config.enemiesToKill} enemies total)`;
+                document.getElementById('bossWarningText').style.display = 'block';
+                document.getElementById('bossWarningText').textContent = `👹 ${config.bossType.name} INCOMING!`;
+                document.getElementById('megaBossWarningText').style.display = 'none';
+            } else {
+                document.getElementById('bossWarningText').style.display = 'none';
+                document.getElementById('megaBossWarningText').style.display = 'none';
+            }
+
+            document.getElementById('levelIntroDesc').textContent = desc;
+            document.getElementById('levelIntroStars').textContent = config.stars;
+            document.getElementById('modeBadge').textContent = `⚔️ ${config.difficulty} Mode`;
+            showScreen('levelIntroScreen');
+        }
+
+        // ==============================================
+        // GARDEN FUNCTIONS
+        // ==============================================
+        function initGarden() {
+            const container = document.getElementById('gardenPlants');
+            container.innerHTML = '';
+            gameState.gardenPlantStates = [];
+            for (let i = 0; i < gardenPlants.length; i++) {
+                const el = document.createElement('div');
+                el.className = 'garden-plant alive';
+                el.textContent = gardenPlants[i];
+                el.dataset.index = i;
+                container.appendChild(el);
+                gameState.gardenPlantStates.push({ alive: true, el: el });
+            }
+            updateGardenDisplay();
+        }
+
+        function updateGardenDisplay() {
+            const alive = gameState.gardenPlantStates.filter(p => p.alive).length;
+            gameState.gardenHealth = alive;
+            document.getElementById('gardenHealth').textContent = alive;
+            document.getElementById('gardenHealthDisplay').textContent = alive;
+            document.getElementById('gardenHealth').style.color = alive > 3 ? 'var(--secondary)' : alive > 1 ? 'var(--orange)' :
+                'var(--danger)';
+
+            // Update individual plant states
+            gameState.gardenPlantStates.forEach((p, i) => {
+                if (p.alive) {
+                    p.el.className = 'garden-plant alive';
+                } else {
+                    p.el.className = 'garden-plant dead';
+                    p.el.textContent = '💀';
+                }
+            });
+
+            if (alive <= 0) {
+                gameOver('🌿 The garden has been destroyed!');
+            }
+        }
+
+        function damageGarden(damage = 1) {
+            const alivePlants = gameState.gardenPlantStates.filter(p => p.alive);
+            if (alivePlants.length === 0) return;
+
+            // Damage random plants
+            for (let i = 0; i < Math.min(damage, alivePlants.length); i++) {
+                const idx = Math.floor(Math.random() * alivePlants.length);
+                const plant = alivePlants[idx];
+                const actualIdx = gameState.gardenPlantStates.indexOf(plant);
+                if (actualIdx !== -1) {
+                    gameState.gardenPlantStates[actualIdx].alive = false;
+                    // Visual effect
+                    for (let k = 0; k < 10; k++) {
+                        gameState.particles.push({
+                            x: 40 + Math.random() * 60,
+                            y: 50 + Math.random() * 200,
+                            vx: (Math.random() - 0.5) * 6,
+                            vy: (Math.random() - 0.5) * 6 - 2,
+                            life: 25,
+                            color: '#ff6b6b',
+                            size: 5,
+                        });
+                    }
+                }
+                // Remove from alive list
+                const idx2 = alivePlants.indexOf(plant);
+                if (idx2 !== -1) alivePlants.splice(idx2, 1);
+            }
+
+            updateGardenDisplay();
+
+            if (gameState.gardenHealth <= 0) {
+                gameOver('🌿 The garden has been destroyed!');
+            }
+        }
+
+        // ==============================================
+        // GAME CORE
+        // ==============================================
+        function startCurrentLevel() {
+            const config = gameState.levelConfigs[gameState.currentLevel];
+            gameState.timeLeft = config.timeLimit;
+            gameState.kills = 0;
+            gameState.killsNeeded = config.enemiesToKill;
+            gameState.isPlaying = true;
+            gameState.isPaused = false;
+            gameState.plants = [];
+            gameState.enemies = [];
+            gameState.projectiles = [];
+            gameState.enemyProjectiles = [];
+            gameState.particles = [];
+            gameState.spawnTimer = 0;
+            gameState.plantCooldown = 0;
+            gameState.hasBoss = config.hasBoss;
+            gameState.bossDefeated = false;
+            gameState.isMegaBossLevel = config.isMegaBossLevel;
+            gameState.megaBossesKilled = 0;
+            gameState.megaBossesNeeded = 4;
+            gameState.megaBossesSpawned = 0;
+
+            // Reset garden for this level
+            initGarden();
+
+            document.getElementById('gameLevel').textContent = config.level;
+
+            let goalText = `🌿 Protect the garden! Defeat ${config.enemiesToKill} enemies!`;
+            if (config.isMegaBossLevel) {
+                goalText = `💀💀💀 DEFEAT 4 MEGA BOSSES TO PROTECT THE GARDEN! 💀💀💀`;
+                document.getElementById('megaBossIndicator').style.display = 'block';
+                document.getElementById('megaBossIndicator').textContent = `💀 MEGA BOSS 0/4`;
+                document.getElementById('bossIndicator').style.display = 'none';
+            } else if (config.hasBoss) {
+                goalText = `👹 Defeat ${config.bossType.emoji} ${config.bossType.name}! (${config.enemiesToKill} total)`;
+                document.getElementById('bossIndicator').style.display = 'block';
+                document.getElementById('bossIndicator').textContent = `👹 ${config.bossType.name}`;
+                document.getElementById('megaBossIndicator').style.display = 'none';
+            } else {
+                document.getElementById('bossIndicator').style.display = 'none';
+                document.getElementById('megaBossIndicator').style.display = 'none';
+            }
+
+            document.getElementById('levelGoal').textContent = goalText;
+            document.getElementById('currentScore').textContent = gameState.score;
+            document.getElementById('lives').textContent = gameState.lives;
+            document.getElementById('killCount').textContent = `0/${config.enemiesToKill}`;
+            updateTimer();
+
+            showScreen('gameScreen');
+            startTimer();
+            if (gameState.gameLoop) cancelAnimationFrame(gameState.gameLoop);
+            gameState.gameLoop = requestAnimationFrame(gameUpdate);
+        }
+
+        function startTimer() {
+            if (gameState.timer) clearInterval(gameState.timer);
+            gameState.timer = setInterval(() => {
+                if (!gameState.isPaused && gameState.isPlaying) {
+                    gameState.timeLeft--;
+                    updateTimer();
+                    if (gameState.timeLeft <= 0) {
+                        clearInterval(gameState.timer);
+                        gameOver('⏱️ Time ran out!');
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimer() {
+            document.getElementById('timeLeft').textContent = Math.max(0, gameState.timeLeft);
+        }
+
+        function gameUpdate() {
+            if (!gameState.isPlaying) {
+                gameState.gameLoop = requestAnimationFrame(gameUpdate);
+                return;
+            }
+            if (!gameState.isPaused) {
+                updateGame();
+                drawGame();
+            }
+            gameState.gameLoop = requestAnimationFrame(gameUpdate);
+        }
+
+        function updateGame() {
+            const config = gameState.levelConfigs[gameState.currentLevel];
+            const area = document.getElementById('gameArea');
+
+            // Spawn enemies
+            gameState.spawnTimer++;
+            if (gameState.spawnTimer >= config.spawnRate && gameState.enemies.length < config.maxEnemies) {
+                gameState.spawnTimer = 0;
+                spawnEnemy(config);
+            }
+
+            // Plant cooldown
+            if (gameState.plantCooldown > 0) gameState.plantCooldown--;
+
+            // ===== PLANTS SHOOT =====
+            for (let plant of gameState.plants) {
+                if (plant.cooldown > 0) { plant.cooldown--; continue; }
+
+                let nearest = null;
+                let minDist = Infinity;
+                for (let enemy of gameState.enemies) {
+                    const dx = enemy.x - plant.x;
+                    const dy = enemy.y - plant.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < plant.range && dist < minDist) {
+                        minDist = dist;
+                        nearest = enemy;
+                    }
+                }
+                if (nearest) {
+                    const dx = nearest.x - plant.x;
+                    const dy = nearest.y - plant.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    gameState.projectiles.push({
+                        x: plant.x + 15,
+                        y: plant.y - 5,
+                        vx: (dx / dist) * 6,
+                        vy: (dy / dist) * 6,
+                        damage: plant.damage,
+                        life: 100,
+                        color: plant.color,
+                    });
+                    plant.cooldown = plant.fireRate;
+                }
+            }
+
+            // ===== ENEMIES SHOOT BACK =====
+            for (let enemy of gameState.enemies) {
+                if (enemy.attackCooldown > 0) { enemy.attackCooldown--; continue; }
+
+                let nearestPlant = null;
+                let minDist = Infinity;
+                for (let plant of gameState.plants) {
+                    const dx = plant.x - enemy.x;
+                    const dy = plant.y - enemy.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < enemy.attackRange && dist < minDist) {
+                        minDist = dist;
+                        nearestPlant = plant;
+                    }
+                }
+
+                if (nearestPlant) {
+                    const dx = nearestPlant.x - enemy.x;
+                    const dy = nearestPlant.y - enemy.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const isBoss = enemy.isBoss || false;
+                    const isMegaBoss = enemy.isMegaBoss || false;
+                    const speed = isMegaBoss ? 6 : (isBoss ? 5 : 4);
+                    gameState.enemyProjectiles.push({
+                        x: enemy.x - 10,
+                        y: enemy.y - 5,
+                        vx: (dx / dist) * speed,
+                        vy: (dy / dist) * speed,
+                        damage: enemy.damage || 1,
+                        life: 80,
+                        isBoss: isBoss,
+                        isMegaBoss: isMegaBoss,
+                    });
+                    enemy.attackCooldown = enemy.attackSpeed || 50;
+                }
+            }
+
+            // ===== UPDATE PLAYER PROJECTILES =====
+            for (let i = gameState.projectiles.length - 1; i >= 0; i--) {
+                const proj = gameState.projectiles[i];
+                proj.x += proj.vx;
+                proj.y += proj.vy;
+                proj.life--;
+                if (proj.x > 820 || proj.x < -20 || proj.y < -20 || proj.y > 520 || proj.life <= 0) {
+                    gameState.projectiles.splice(i, 1);
+                    continue;
+                }
+                let hit = false;
+                for (let j = gameState.enemies.length - 1; j >= 0; j--) {
+                    const enemy = gameState.enemies[j];
+                    const hitRadius = enemy.isMegaBoss ? 45 : (enemy.isBoss ? 40 : 25);
+                    if (Math.abs(proj.x - enemy.x) < hitRadius && Math.abs(proj.y - enemy.y) < hitRadius) {
+                        enemy.hp -= proj.damage;
+                        gameState.projectiles.splice(i, 1);
+
+                        const particleCount = enemy.isMegaBoss ? 16 : (enemy.isBoss ? 12 : 6);
+                        for (let k = 0; k < particleCount; k++) {
+                            gameState.particles.push({
+                                x: enemy.x,
+                                y: enemy.y,
+                                vx: (Math.random() - 0.5) * 4,
+                                vy: (Math.random() - 0.5) * 4,
+                                life: 15,
+                                color: '#f1c40f',
+                                size: enemy.isMegaBoss ? 7 : (enemy.isBoss ? 6 : 4),
+                            });
+                        }
+
+                        if (enemy.hp <= 0) {
+                            const points = enemy.points * (enemy.isMegaBoss ? 8 : (enemy.isBoss ? 5 : 1));
+                            gameState.score += points;
+                            gameState.kills++;
+
+                            if (enemy.isMegaBoss) {
+                                gameState.megaBossesKilled++;
+                                const remaining = gameState.megaBossesNeeded - gameState.megaBossesKilled;
+                                document.getElementById('megaBossIndicator').textContent =
+                                    `💀 MEGA BOSS ${gameState.megaBossesKilled}/${gameState.megaBossesNeeded}`;
+                                for (let k = 0; k < 50; k++) {
+                                    gameState.particles.push({
+                                        x: enemy.x,
+                                        y: enemy.y,
+                                        vx: (Math.random() - 0.5) * 15,
+                                        vy: (Math.random() - 0.5) * 15,
+                                        life: 45,
+                                        color: '#ff0000',
+                                        size: 9,
+                                    });
+                                }
+                                gameState.score += 100;
+                                document.getElementById('currentScore').textContent = gameState.score;
+                            }
+
+                            document.getElementById('currentScore').textContent = gameState.score;
+                            document.getElementById('killCount').textContent = `${gameState.kills}/${config.enemiesToKill}`;
+
+                            const particleCount2 = enemy.isMegaBoss ? 50 : (enemy.isBoss ? 40 : 12);
+                            for (let k = 0; k < particleCount2; k++) {
+                                gameState.particles.push({
+                                    x: enemy.x,
+                                    y: enemy.y,
+                                    vx: (Math.random() - 0.5) * (enemy.isMegaBoss ? 15 : (enemy.isBoss ? 12 : 8)),
+                                    vy: (Math.random() - 0.5) * (enemy.isMegaBoss ? 15 : (enemy.isBoss ? 12 : 8)),
+                                    life: enemy.isMegaBoss ? 50 : (enemy.isBoss ? 40 : 25),
+                                    color: enemy.isMegaBoss ? '#ff0000' : (enemy.isBoss ? '#ff6b6b' : '#e74c3c'),
+                                    size: enemy.isMegaBoss ? 10 : (enemy.isBoss ? 8 : 6),
+                                });
+                            }
+
+                            if (enemy.isBoss && !enemy.isMegaBoss) {
+                                gameState.bossDefeated = true;
+                                gameState.score += 50;
+                                document.getElementById('currentScore').textContent = gameState.score;
+                            }
+
+                            gameState.enemies.splice(j, 1);
+
+                            if (gameState.isMegaBossLevel) {
+                                if (gameState.megaBossesKilled >= gameState.megaBossesNeeded) {
+                                    levelComplete();
+                                    return;
+                                }
+                            } else if (gameState.kills >= config.enemiesToKill) {
+                                levelComplete();
+                                return;
+                            }
+                        }
+                        hit = true;
+                        break;
+                    }
+                }
+            }
+
+            // ===== UPDATE ENEMY PROJECTILES =====
+            for (let i = gameState.enemyProjectiles.length - 1; i >= 0; i--) {
+                const proj = gameState.enemyProjectiles[i];
+                proj.x += proj.vx;
+                proj.y += proj.vy;
+                proj.life--;
+                if (proj.x > 820 || proj.x < -20 || proj.y < -20 || proj.y > 520 || proj.life <= 0) {
+                    gameState.enemyProjectiles.splice(i, 1);
+                    continue;
+                }
+                let hit = false;
+                for (let j = gameState.plants.length - 1; j >= 0; j--) {
+                    const plant = gameState.plants[j];
+                    if (Math.abs(proj.x - plant.x) < 20 && Math.abs(proj.y - plant.y) < 20) {
+                        gameState.plants.splice(j, 1);
+                        gameState.enemyProjectiles.splice(i, 1);
+                        const particleCount = proj.isMegaBoss ? 16 : (proj.isBoss ? 12 : 8);
+                        for (let k = 0; k < particleCount; k++) {
+                            gameState.particles.push({
+                                x: proj.x,
+                                y: proj.y,
+                                vx: (Math.random() - 0.5) * 6,
+                                vy: (Math.random() - 0.5) * 6,
+                                life: 20,
+                                color: '#ff6b6b',
+                                size: proj.isMegaBoss ? 8 : (proj.isBoss ? 6 : 5),
+                            });
+                        }
+                        hit = true;
+                        break;
+                    }
+                }
+                // If projectile reaches the garden area (left side), damage the garden
+                if (!hit && proj.x < 120) {
+                    const damage = proj.isMegaBoss ? 3 : (proj.isBoss ? 2 : 1);
+                    damageGarden(damage);
+                    gameState.enemyProjectiles.splice(i, 1);
+                    for (let k = 0; k < 15; k++) {
+                        gameState.particles.push({
+                            x: 60 + Math.random() * 40,
+                            y: 50 + Math.random() * 300,
+                            vx: (Math.random() - 0.5) * 6,
+                            vy: (Math.random() - 0.5) * 6 - 2,
+                            life: 25,
+                            color: '#ff0000',
+                            size: 6,
+                        });
+                    }
+                    if (gameState.gardenHealth <= 0) {
+                        gameOver('🌿 The garden has been destroyed!');
+                        return;
+                    }
+                }
+            }
+
+            // ===== UPDATE ENEMIES MOVEMENT =====
+            for (let i = gameState.enemies.length - 1; i >= 0; i--) {
+                const enemy = gameState.enemies[i];
+                enemy.x -= enemy.speed;
+                enemy.wobble += 0.02;
+                enemy.y += Math.sin(enemy.wobble) * 0.3;
+
+                // If enemy reaches the garden area, damage the garden
+                if (enemy.x < 130) {
+                    const damage = enemy.isMegaBoss ? 4 : (enemy.isBoss ? 3 : 1);
+                    damageGarden(damage);
+                    const particleCount = enemy.isMegaBoss ? 30 : (enemy.isBoss ? 25 : 10);
+                    for (let k = 0; k < particleCount; k++) {
+                        gameState.particles.push({
+                            x: enemy.x,
+                            y: enemy.y,
+                            vx: (Math.random() - 0.5) * 6,
+                            vy: (Math.random() - 0.5) * 6,
+                            life: 20,
+                            color: '#e74c3c',
+                            size: enemy.isMegaBoss ? 8 : (enemy.isBoss ? 7 : 5),
+                        });
+                    }
+                    gameState.enemies.splice(i, 1);
+                    if (gameState.gardenHealth <= 0) {
+                        gameOver('🌿 The garden has been destroyed!');
+                        return;
+                    }
+                }
+            }
+
+            // ===== UPDATE PARTICLES =====
+            for (let i = gameState.particles.length - 1; i >= 0; i--) {
+                const p = gameState.particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.05;
+                p.life--;
+                if (p.life <= 0) gameState.particles.splice(i, 1);
+            }
+        }
+
+        function spawnEnemy(config) {
+            const area = document.getElementById('gameArea');
+
+            // ===== MEGA BOSS LEVEL =====
+            if (gameState.isMegaBossLevel) {
+                if (gameState.megaBossesSpawned < gameState.megaBossesNeeded) {
+                    const megaBossIndex = gameState.megaBossesSpawned % megaBossTypes.length;
+                    const megaBoss = megaBossTypes[megaBossIndex];
+                    const hpBonus = config.enemyHpBonus * 4;
+
+                    const yPositions = [150, 250, 350, 150];
+                    const yPos = yPositions[gameState.megaBossesSpawned % 4] || 250;
+
+                    gameState.enemies.push({
+                        x: area.offsetWidth - 40,
+                        y: yPos,
+                        lane: 1,
+                        emoji: megaBoss.emoji,
+                        hp: megaBoss.hp + hpBonus,
+                        maxHp: megaBoss.hp + hpBonus,
+                        speed: megaBoss.speed,
+                        points: megaBoss.points,
+                        color: '#ff0000',
+                        wobble: Math.random() * 100,
+                        size: 60,
+                        attackRange: megaBoss.attackRange + config.level * 3,
+                        attackSpeed: Math.max(15, megaBoss.attackSpeed - Math.floor(config.level / 2)),
+                        attackCooldown: 30,
+                        damage: megaBoss.damage + Math.floor(config.level / 2),
+                        isBoss: true,
+                        isMegaBoss: true,
+                        bossName: megaBoss.name,
+                    });
+                    gameState.megaBossesSpawned++;
+                    gameState.spawnTimer = 0;
+                }
+                return;
+            }
+
+            // ===== REGULAR BOSS LEVEL =====
+            if (config.hasBoss && !gameState.bossDefeated) {
+                const bossExists = gameState.enemies.some(e => e.isBoss && !e.isMegaBoss);
+                if (!bossExists && gameState.enemies.length < 3) {
+                    const bossType = config.bossType;
+                    const bossHpBonus = config.enemyHpBonus * 3;
+                    gameState.enemies.push({
+                        x: area.offsetWidth - 30,
+                        y: 250,
+                        lane: 1,
+                        emoji: bossType.emoji,
+                        hp: bossType.hp + bossHpBonus,
+                        maxHp: bossType.hp + bossHpBonus,
+                        speed: bossType.speed,
+                        points: bossType.points,
+                        color: '#ff0000',
+                        wobble: Math.random() * 100,
+                        size: 60,
+                        attackRange: bossType.attackRange + config.level * 5,
+                        attackSpeed: Math.max(20, bossType.attackSpeed - Math.floor(config.level / 2)),
+                        attackCooldown: 30,
+                        damage: bossType.damage + Math.floor(config.level / 3),
+                        isBoss: true,
+                        isMegaBoss: false,
+                        bossName: bossType.name,
+                    });
+                    return;
+                }
+            }
+
+            // ===== REGULAR ENEMIES =====
+            const lane = Math.floor(Math.random() * 3);
+            const yPos = 40 + lane * 140;
+            const enemyType = enemyTypes[Math.floor(Math.random() * enemyTypes.length)];
+            const hpBonus = config.enemyHpBonus || 0;
+            const speedVariation = (Math.random() - 0.5) * 0.15;
+            gameState.enemies.push({
+                x: area.offsetWidth - 20,
+                y: yPos,
+                lane: lane,
+                emoji: enemyType.emoji,
+                hp: enemyType.hp + hpBonus,
+                maxHp: enemyType.hp + hpBonus,
+                speed: config.enemySpeed + speedVariation,
+                points: enemyType.points + Math.floor(config.level / 2),
+                color: '#e74c3c',
+                wobble: Math.random() * 100,
+                size: 32,
+                attackRange: enemyType.attackRange + (config.level * 3),
+                attackSpeed: Math.max(25, enemyType.attackSpeed - Math.floor(config.level / 3)),
+                attackCooldown: 30,
+                damage: enemyType.damage + Math.floor(config.level / 4),
+                isBoss: false,
+                isMegaBoss: false,
+            });
+        }
+
+        function spawnPlant(x, y) {
+            if (gameState.plantCooldown > 0) return false;
+            if (gameState.plants.length >= gameState.MAX_PLANTS) return false;
+
+            // Don't place plants in the garden area
+            if (x < 140) return false;
+
+            for (let plant of gameState.plants) {
+                if (Math.abs(plant.x - x) < 35 && Math.abs(plant.y - y) < 35) return false;
+            }
+
+            const type = plantTypes[Math.floor(Math.random() * plantTypes.length)];
+            const levelBonus = Math.floor(gameState.currentLevel / 2);
+            gameState.plants.push({
+                x: x,
+                y: y,
+                emoji: type.emoji,
+                damage: type.damage + levelBonus,
+                fireRate: Math.max(10, type.fireRate - levelBonus),
+                range: type.range + levelBonus * 8,
+                cooldown: 0,
+                color: type.color,
+                size: 30,
+            });
+            gameState.plantCooldown = 12;
+
+            for (let i = 0; i < 8; i++) {
+                gameState.particles.push({
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: (Math.random() - 0.5) * 4,
+                    life: 15,
+                    color: '#2ecc71',
+                    size: 4,
+                });
+            }
+            return true;
+        }
+
+        function levelComplete() {
+            gameState.isPlaying = false;
+            clearInterval(gameState.timer);
+            const stars = gameState.timeLeft > 40 ? '⭐⭐⭐' : gameState.timeLeft > 20 ? '⭐⭐' : '⭐';
+            document.getElementById('starsEarned').textContent = stars;
+            let msg = `Garden is safe! ${stars} earned!`;
+            if (gameState.isMegaBossLevel) {
+                msg = `💀💀💀 ALL 4 MEGA BOSSES DEFEATED! Garden is safe! ${stars} earned! 💀💀💀`;
+            } else if (gameState.bossDefeated) {
+                msg += ' (Boss Defeated! 💪)';
+            }
+            document.getElementById('lcMsg').textContent = msg;
+            document.getElementById('levelCompleteOverlay').classList.add('active');
+            createConfetti();
+        }
+
+        function nextLevel() {
+            document.getElementById('levelCompleteOverlay').classList.remove('active');
+            gameState.currentLevel++;
+            if (gameState.currentLevel >= gameState.totalLevels) {
+                showFinalResults();
+            } else {
+                loadLevelIntro();
+            }
+        }
+
+        function gameOver(msg) {
+            gameState.isPlaying = false;
+            clearInterval(gameState.timer);
+            if (gameState.gameLoop) cancelAnimationFrame(gameState.gameLoop);
+            document.getElementById('goMsg').textContent = msg || 'Game Over! Try again!';
+            document.getElementById('gameOverOverlay').classList.add('active');
+        }
+
+        function showFinalResults() {
+            document.getElementById('finalScore').textContent = gameState.score;
+            document.getElementById('completedLevels').textContent = gameState.totalLevels;
+            const rating = gameState.score > 2500 ? '⭐⭐⭐⭐⭐ FOOD MASTER!' :
+                gameState.score > 1800 ? '⭐⭐⭐⭐ EXPERT!' :
+                gameState.score > 1000 ? '⭐⭐⭐ PRO!' : '⭐⭐ GOOD JOB!';
+            document.getElementById('finalStars').textContent = rating;
+            showScreen('resultsScreen');
+        }
+
+        function restartGame() {
+            document.querySelectorAll('.overlay').forEach(o => o.classList.remove('active'));
+            document.getElementById('playerName').value = '';
+            gameState.playerName = '';
+            if (gameState.gameLoop) cancelAnimationFrame(gameState.gameLoop);
+            if (gameState.timer) clearInterval(gameState.timer);
+            showScreen('registerScreen');
+        }
+
+        function pauseGame() {
+            if (!gameState.isPlaying) return;
+            gameState.isPaused = true;
+            document.getElementById('pauseOverlay').classList.add('active');
+        }
+
+        function resumeGame() {
+            gameState.isPaused = false;
+            document.getElementById('pauseOverlay').classList.remove('active');
+        }
+
+        function quitToMenu() {
+            gameState.isPlaying = false;
+            gameState.isPaused = false;
+            document.getElementById('pauseOverlay').classList.remove('active');
+            if (gameState.gameLoop) cancelAnimationFrame(gameState.gameLoop);
+            if (gameState.timer) clearInterval(gameState.timer);
+            showScreen('titleScreen');
+        }
+
+        // ==============================================
+        // DRAW FUNCTIONS
+        // ==============================================
+        function drawGame() {
+            const area = document.getElementById('gameArea');
+
+            const existingPlants = area.querySelectorAll('.plant-item');
+            const existingEnemies = area.querySelectorAll('.enemy-item');
+            const existingProjectiles = area.querySelectorAll('.projectile-item');
+            const existingEnemyProjectiles = area.querySelectorAll('.enemy-projectile');
+            const existingBossProjectiles = area.querySelectorAll('.boss-projectile');
+            const existingParticles = area.querySelectorAll('.particle-item');
+
+            existingPlants.forEach(el => el.remove());
+            existingEnemies.forEach(el => el.remove());
+            existingProjectiles.forEach(el => el.remove());
+            existingEnemyProjectiles.forEach(el => el.remove());
+            existingBossProjectiles.forEach(el => el.remove());
+            existingParticles.forEach(el => el.remove());
+
+            // Draw player plants
+            for (let plant of gameState.plants) {
+                const el = document.createElement('div');
+                el.className = 'plant-item';
+                el.textContent = plant.emoji;
+                el.style.left = (plant.x - 20) + 'px';
+                el.style.top = (plant.y - 20) + 'px';
+                el.style.fontSize = '2.5rem';
+                el.style.position = 'absolute';
+                area.appendChild(el);
+            }
+
+            // Draw enemies
+            for (let enemy of gameState.enemies) {
+                const el = document.createElement('div');
+                el.className = 'enemy-item';
+                if (enemy.isMegaBoss) {
+                    el.classList.add('boss-mega');
+                } else if (enemy.isBoss) {
+                    el.classList.add('boss');
+                }
+                el.textContent = enemy.emoji;
+                const offset = enemy.isMegaBoss ? 40 : (enemy.isBoss ? 35 : 20);
+                el.style.left = (enemy.x - offset) + 'px';
+                el.style.top = (enemy.y - offset) + 'px';
+                el.style.fontSize = enemy.isMegaBoss ? '4.5rem' : (enemy.isBoss ? '5rem' : '2.5rem');
+                el.style.position = 'absolute';
+
+                const healthBar = document.createElement('div');
+                healthBar.className = enemy.isMegaBoss ? 'boss-health-bar' : (enemy.isBoss ? 'boss-health-bar' :
+                'health-bar');
+                if (enemy.isMegaBoss) {
+                    healthBar.style.width = '120px';
+                    healthBar.style.height = '12px';
+                    healthBar.style.top = '-28px';
+                }
+                const fill = document.createElement('div');
+                fill.className = enemy.isMegaBoss ? 'boss-health-bar-fill' : (enemy.isBoss ? 'boss-health-bar-fill' :
+                    'health-bar-fill');
+                fill.style.width = ((enemy.hp / enemy.maxHp) * 100) + '%';
+                healthBar.appendChild(fill);
+                el.appendChild(healthBar);
+
+                if (enemy.isMegaBoss && enemy.bossName) {
+                    const nameTag = document.createElement('div');
+                    nameTag.style.cssText =
+                        'position:absolute;top:-40px;left:50%;transform:translateX(-50%);color:#ff0000;font-size:0.7rem;font-weight:700;background:rgba(0,0,0,0.9);padding:3px 12px;border-radius:12px;white-space:nowrap;border:2px solid #ff0000;text-shadow:0 0 20px rgba(255,0,0,0.5);';
+                    nameTag.textContent = `💀 ${enemy.bossName}`;
+                    el.appendChild(nameTag);
+                } else if (enemy.isBoss && enemy.bossName && !enemy.isMegaBoss) {
+                    const nameTag = document.createElement('div');
+                    nameTag.style.cssText =
+                        'position:absolute;top:-32px;left:50%;transform:translateX(-50%);color:#ff6b6b;font-size:0.65rem;font-weight:700;background:rgba(0,0,0,0.8);padding:2px 10px;border-radius:12px;white-space:nowrap;border:1px solid #ff6b6b;';
+                    nameTag.textContent = `👹 ${enemy.bossName}`;
+                    el.appendChild(nameTag);
+                }
+
+                area.appendChild(el);
+            }
+
+            // Draw player projectiles
+            for (let proj of gameState.projectiles) {
+                const el = document.createElement('div');
+                el.className = 'projectile-item';
+                el.style.left = (proj.x - 6) + 'px';
+                el.style.top = (proj.y - 6) + 'px';
+                el.style.background = proj.color || '#f1c40f';
+                area.appendChild(el);
+            }
+
+            // Draw enemy projectiles
+            for (let proj of gameState.enemyProjectiles) {
+                const el = document.createElement('div');
+                if (proj.isMegaBoss) {
+                    el.className = 'boss-projectile';
+                    el.style.width = '26px';
+                    el.style.height = '26px';
+                    el.style.left = (proj.x - 13) + 'px';
+                    el.style.top = (proj.y - 13) + 'px';
+                    el.style.background = 'radial-gradient(circle, #ff0000, #990000)';
+                    el.style.boxShadow = '0 0 50px #ff0000, 0 0 100px #990000';
+                } else if (proj.isBoss) {
+                    el.className = 'boss-projectile';
+                    el.style.width = '22px';
+                    el.style.height = '22px';
+                    el.style.left = (proj.x - 11) + 'px';
+                    el.style.top = (proj.y - 11) + 'px';
+                } else {
+                    el.className = 'enemy-projectile';
+                    el.style.left = (proj.x - 7) + 'px';
+                    el.style.top = (proj.y - 7) + 'px';
+                }
+                area.appendChild(el);
+            }
+
+            // Draw particles
+            for (let p of gameState.particles) {
+                const el = document.createElement('div');
+                el.className = 'particle-item';
+                el.style.left = (p.x - p.size / 2) + 'px';
+                el.style.top = (p.y - p.size / 2) + 'px';
+                el.style.width = p.size + 'px';
+                el.style.height = p.size + 'px';
+                el.style.borderRadius = '50%';
+                el.style.background = p.color || '#2ecc71';
+                el.style.opacity = (p.life / 25);
+                el.style.position = 'absolute';
+                el.style.pointerEvents = 'none';
+                area.appendChild(el);
+            }
+        }
+
+        // ==============================================
+        // EVENTS
+        // ==============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            const area = document.getElementById('gameArea');
+
+            area.addEventListener('click', function(e) {
+                if (!gameState.isPlaying || gameState.isPaused) return;
+                const rect = area.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 800;
+                const y = ((e.clientY - rect.top) / rect.height) * 500;
+                spawnPlant(x, y);
+            });
+
+            area.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                if (!gameState.isPlaying || gameState.isPaused) return;
+                const touch = e.touches[0];
+                const rect = area.getBoundingClientRect();
+                const x = ((touch.clientX - rect.left) / rect.width) * 800;
+                const y = ((touch.clientY - rect.top) / rect.height) * 500;
+                spawnPlant(x, y);
+            }, { passive: false });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === ' ' || e.key === 'p') {
+                    e.preventDefault();
+                    if (gameState.isPlaying) pauseGame();
+                }
+            });
+        });
+
+        // ==============================================
+        // LEADERBOARD
+        // ==============================================
+        function loadTopPlayers() {
+            try {
+                const data = localStorage.getItem('nutriDefenseTop');
+                if (data) gameState.topPlayers = JSON.parse(data);
+                else gameState.topPlayers = [];
+            } catch (e) { gameState.topPlayers = []; }
+        }
+
+        function saveTopPlayers() {
+            localStorage.setItem('nutriDefenseTop', JSON.stringify(gameState.topPlayers.slice(0, 10)));
+        }
+
+        function saveToLeaderboard() {
+            if (!gameState.playerName) return alert('Please enter your name first!');
+            loadTopPlayers();
+            gameState.topPlayers.push({
+                name: gameState.playerName,
+                score: gameState.score,
+                levels: gameState.totalLevels,
+                date: new Date().toLocaleDateString()
+            });
+            gameState.topPlayers.sort((a, b) => b.score - a.score);
+            if (gameState.topPlayers.length > 20) gameState.topPlayers = gameState.topPlayers.slice(0, 20);
+            saveTopPlayers();
+            alert('Score saved! 🎉');
+            updateLeaderboard();
+        }
+
+        function updateLeaderboard() {
+            loadTopPlayers();
+            const list = document.getElementById('leaderboardList');
+            list.innerHTML = '';
+            if (gameState.topPlayers.length === 0) {
+                list.innerHTML =
+                    '<p style="text-align:center; padding:2rem; color:var(--muted);">No scores yet – be the first!</p>';
+                return;
+            }
+            gameState.topPlayers.forEach((p, i) => {
+                const row = document.createElement('div');
+                row.className = 'leader-row';
+                row.innerHTML =
+                    `<span><span class="leader-rank">${i+1}.</span> <span class="leader-name">${p.name}</span></span><span class="leader-score">${p.score}pts</span><span style="color:var(--muted);font-size:0.7rem;">${p.levels}lvls</span>`;
+                list.appendChild(row);
+            });
+        }
+
+        // ==============================================
+        // CONFETTI
+        // ==============================================
+        function createConfetti() {
+            const colors = ['#2ecc71', '#f1c40f', '#e74c3c', '#3498db', '#9b59b6', '#e67e22', '#1abc9c', '#ff6b6b', '#ff0000',
+                '#ff00ff'
+            ];
+            const area = document.querySelector('.level-complete-overlay .overlay-content');
+            if (!area) return;
+            const count = gameState.isMegaBossLevel ? 100 : 60;
+            for (let i = 0; i < count; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + '%';
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                c.style.animationDelay = Math.random() * 2 + 's';
+                c.style.width = (4 + Math.random() * 10) + 'px';
+                c.style.height = (4 + Math.random() * 10) + 'px';
+                c.style.position = 'absolute';
+                c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                area.appendChild(c);
+                setTimeout(() => c.remove(), 4500);
+            }
+        }
+
+        // ==============================================
+        // FLOATING PARTICLES
+        // ==============================================
+        function initFloatingParticles() {
+            const container = document.getElementById('floatingParticles');
+            const foods = ['🥦', '🍎', '🥕', '🍌', '🥬', '🍓', '🥑', '🍇', '🍊', '🥝', '🌽', '🍠'];
+            for (let i = 0; i < 18; i++) {
+                const span = document.createElement('span');
+                span.textContent = foods[Math.floor(Math.random() * foods.length)];
+                span.style.left = Math.random() * 100 + '%';
+                span.style.fontSize = (0.8 + Math.random() * 1.4) + 'rem';
+                span.style.animationDuration = (18 + Math.random() * 28) + 's';
+                span.style.animationDelay = (Math.random() * 25) + 's';
+                container.appendChild(span);
+            }
+        }
+
+        // ==============================================
+        // INIT
+        // ==============================================
+        window.onload = function() {
+            initFloatingParticles();
+            loadTopPlayers();
+            generateLevelButtons();
+            updateLeaderboard();
+            initGarden();
+        };
+    </script>
+</body>
+</html>
